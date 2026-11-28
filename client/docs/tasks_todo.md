@@ -5,6 +5,7 @@
    - b. Refactor styles.scss with the new light/dark theme functionality
    - c. Add material snackbar for notifications
    - d. Remove shared components from current project, create new angular repo and publish them as library
+     d.1 Remaining components to adjust: ph-selectbox & ph-data-grid.
    - e. Versioning
 
 2. **Permissions Business System**
