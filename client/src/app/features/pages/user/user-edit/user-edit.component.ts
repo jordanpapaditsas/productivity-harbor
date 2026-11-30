@@ -18,7 +18,6 @@ import { PhToolbarComponent } from '../../../../shared/components/ph-toolbar/ph-
 import { PhContainerComponent } from '../../../../shared/components/ph-container/ph-container.component';
 import { MatIconModule } from '@angular/material/icon';
 
-import { PhTextBoxComponent } from '../../../../shared/components/ph-text-box/ph-text-box.component';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { FormsModule } from '@angular/forms';
 import { MatLabel } from '@angular/material/input';
@@ -29,6 +28,7 @@ import { UserSocialMediaMapDto } from '../../../../core/dtos/relations/user-soci
 import { PhPopupComponent } from '../../../../shared/components/ph-popup/ph-popup.component';
 import { ChangePasswordComponent } from '../../auth/change-password/change-password.component';
 import { PhButtonComponent } from '../../../../shared/components/ph-button/ph-button.component';
+import { PhTextBoxComponent } from 'ngx-ph-jp-ui-components';
 
 @Component({
   selector: 'app-user-edit',
@@ -39,7 +39,6 @@ import { PhButtonComponent } from '../../../../shared/components/ph-button/ph-bu
     PhToolbarComponent,
     PhContainerComponent,
     MatIconModule,
-    PhTextBoxComponent,
     MatCheckboxModule,
     FormsModule,
     MatLabel,
@@ -47,6 +46,7 @@ import { PhButtonComponent } from '../../../../shared/components/ph-button/ph-bu
     PhPopupComponent,
     ChangePasswordComponent,
     PhButtonComponent,
+    PhTextBoxComponent,
   ],
 })
 export class UserEditComponent implements OnInit {

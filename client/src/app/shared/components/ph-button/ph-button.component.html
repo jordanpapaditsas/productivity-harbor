@@ -5,5 +5,7 @@
   [disabled]="disabled()"
 >
   {{ text() }}
-  <i [class]="icon()"></i>
+  @if (icon()) {
+    <mat-icon aria-hidden="true">{{ icon() }}</mat-icon>
+  }
 </button>

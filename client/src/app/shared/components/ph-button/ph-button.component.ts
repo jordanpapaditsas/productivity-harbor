@@ -1,11 +1,19 @@
-import { Component, Input, input, OnInit, output, signal, ChangeDetectionStrategy } from '@angular/core';
+import {
+  Component,
+  Input,
+  input,
+  OnInit,
+  output,
+  ChangeDetectionStrategy,
+} from '@angular/core';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
   selector: 'ph-button',
   templateUrl: './ph-button.component.html',
   styleUrls: ['./ph-button.component.css'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [],
+  imports: [MatIcon],
 })
 export class PhButtonComponent implements OnInit {
   text = input<string>('');
