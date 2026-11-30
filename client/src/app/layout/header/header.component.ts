@@ -8,28 +8,18 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { ThemeService } from '../../shared/services/theme.service';
-import { trigger, transition, style, animate } from '@angular/animations';
 import { AuthService } from '../../shared/services/auth.service';
-import { UserDto } from '../../core/dtos/user/user.dto';
+import { UserDto } from '../../core/dto/user/user.dto';
 import { MatMenuModule } from '@angular/material/menu';
-import { PhPopupComponent } from '../../shared/components/ph-popup/ph-popup.component';
-import { UserEditComponent } from '../../features/pages/user/user-edit/user-edit.component';
-import { UserService } from '../../features/pages/user/user.service';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { UserService } from '../../features/user/user.service';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [
-    MatToolbarModule,
-    MatIconModule,
-    MatMenuModule,
-    PhPopupComponent,
-    UserEditComponent,
-    MatTooltipModule,
-  ],
+  imports: [MatToolbarModule, MatIconModule, MatMenuModule, MatTooltipModule],
 })
 export class HeaderComponent implements OnInit {
   protected user = signal<UserDto | undefined>(undefined);

@@ -35,10 +35,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { A11yModule } from '@angular/cdk/a11y';
 import { Guid } from 'guid-typescript';
 import { PhDialogService } from '../../services/ph-dialog.service';
-import { DialogTypeEnum } from '../../../core/enums/dialog/dialog-type.enum';
-import { Column } from '../../../core/dtos/shared/column';
+import { Column } from '../../../core/dto/shared/column';
 import { PhSelectBoxComponent } from '../ph-select-box/ph-select-box.component';
 import { PhTextBoxComponent } from '../ph-text-box/ph-text-box.component';
+import { PhDialogTypeEnum } from 'ngx-ph-jp-ui-components';
 
 @Component({
   selector: 'ph-data-grid',
@@ -225,7 +225,7 @@ export class PhDataGridComponent implements AfterViewInit {
       this.dialogService.alertDialog(
         'Warning Message',
         'Row is empty!',
-        DialogTypeEnum.Warning,
+        PhDialogTypeEnum.Warning,
       );
       return;
     } else {
@@ -293,7 +293,7 @@ export class PhDataGridComponent implements AfterViewInit {
     let result = await this.dialogService.confirmDialog(
       'Warning Message',
       'Are you sure you want to delete this record?',
-      DialogTypeEnum.Danger,
+      PhDialogTypeEnum.Danger,
     );
     if (result) {
       this.deleteRow.emit(row);

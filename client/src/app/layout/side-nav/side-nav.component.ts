@@ -12,16 +12,17 @@ import { PhHamburgerButtonComponent } from '../../shared/components/ph-hamburger
 import { HeaderComponent } from '../header/header.component';
 import { MatTreeModule } from '@angular/material/tree';
 import { MatIconModule } from '@angular/material/icon';
-import { Router, RouterLink, RouterModule } from '@angular/router';
+import { isActive, Router, RouterLink, RouterModule } from '@angular/router';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { CommonModule } from '@angular/common';
-import { MenuItem } from '../../core/dtos/shared/menu-item';
+import { MenuItem } from '../../core/dto/shared/menu-item';
 
 @Component({
   selector: 'app-side-nav',
   templateUrl: './side-nav.component.html',
   styleUrls: ['./side-nav.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
+
   imports: [
     MatSidenavModule,
     MatListModule,
@@ -45,44 +46,51 @@ export class SideNavComponent implements OnInit {
 
   ngOnInit() {
     this.initializeMenuItems();
+
+    // TODO refactor, i need to set up for entering app to have active highlighted route visible in menu
+
+    let subItem = this.menuItems().map((x) =>
+      x.subItems?.find((y) => y.active),
+    );
+
+    this.onMenuItemClick(this.menuItems()[0]);
+
+    if (subItem[0]?.label) {
+      let opened = this.isSubMenuOpen(subItem[0]?.label);
+
+      console.log(opened);
+    }
   }
 
   initializeMenuItems() {
     this.menuItems.set([
-      {
-        icon: 'home',
-        label: 'Dashboard',
-        route: 'admin-dashboard',
-      },
-      {
-        icon: 'group_work',
-        label: 'Menu',
-        subItems: [
-          {
-            icon: 'event_note',
-            label: 'Kanban',
-            route: 'kanban',
-          },
-        ],
-      },
+      // {
+      //   icon: 'group_work',
+      //   label: 'Menu',
+      //   subItems: [
+      //     {
+      //       icon: 'event_note',
+      //       label: 'Kanban',
+      //       route: 'kanban',
+      //     },
+      //   ],
+      // },
       {
         icon: 'settings',
         label: 'Settings',
+        active: isActive('', this.router),
         subItems: [
-          {
-            icon: 'settings_applications',
-            label: 'Application Options',
-            route: 'application-options',
-          },
           {
             icon: 'people',
             label: 'Users',
             route: 'users-list',
+            active: isActive('/users-list', this.router),
           },
           {
             icon: 'supervised_user_circle',
             label: 'Social Media',
             route: 'social-media',
+            active: isActive('social-media', this.router),
           },
         ],
       },
@@ -90,6 +98,7 @@ export class SideNavComponent implements OnInit {
   }
 
   onMenuItemClick(item: MenuItem) {
+    debugger;
     if (!item.subItems || item.subItems?.length <= 0) {
       return;
     }

@@ -1,25 +1,25 @@
 <div class="popup-container">
-  <div [ngClass]="['popup-inner-container', popupType]">
+  <div [class]="['popup-inner-container', popupType]">
     <div mat-dialog-title class="title-text">{{ data.title }}</div>
     <div mat-dialog-content class="popup-message">
       {{ data.message }}
     </div>
 
     @if (!data.isAlert) {
-    <div mat-dialog-actions class="action-buttons-container">
-      <button class="cancel-btn" mat-button (click)="onCancel()">
-        {{ data.cancelText }}
-      </button>
-      <button class="confirm-btn" mat-button (click)="onConfirm()">
-        {{ data.confirmText }}
-      </button>
-    </div>
+      <div mat-dialog-actions class="action-buttons-container">
+        <button class="cancel-btn" mat-button (click)="onCancel()">
+          {{ data.cancelText }}
+        </button>
+        <button class="confirm-btn" mat-button (click)="onConfirm()">
+          {{ data.confirmText }}
+        </button>
+      </div>
     } @else {
-    <div mat-dialog-actions class="action-buttons-container">
-      <button class="confirm-btn" mat-button (click)="onConfirm()">
-        {{ data.confirmText }}
-      </button>
-    </div>
+      <div mat-dialog-actions class="action-buttons-container">
+        <button class="confirm-btn" mat-button (click)="onConfirm()">
+          {{ data.confirmText }}
+        </button>
+      </div>
     }
   </div>
 </div>

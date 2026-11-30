@@ -15,7 +15,6 @@
     [class.collapsed]="isSideNavCollapsed()"
     class="ph-sidenav"
     animate.enter="ph-sidenav-enter"
-    [autoFocus]="true"
   >
     <mat-nav-list>
       @for (item of menuItems(); track item.label) {
@@ -50,7 +49,8 @@
               <a
                 mat-list-item
                 class="subMenu-item add-small-space-from-the-left"
-                [routerLink]="item.route + '/' + subItem.route"
+                [class.active]="subItem.active()"
+                [routerLink]="subItem.route"
                 (click)="onSubMenuItemClick(subItem)"
               >
                 <mat-icon

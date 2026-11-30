@@ -56,12 +56,3 @@
     </mat-menu>
   </div>
 </mat-toolbar>
-
-@if (isUserEditPopupVisible()) {
-  <ph-popup [isFullScreenMode]="true">
-    <app-user-edit
-      [userId]="user()!.id"
-      (exitScreen)="onExitScreen($event)"
-    ></app-user-edit>
-  </ph-popup>
-}

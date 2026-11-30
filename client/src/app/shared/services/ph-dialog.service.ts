@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { PhConfirmComponent } from '../components/ph-confirm/ph-confirm.component';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
-import { DialogTypeEnum } from '../../core/enums/dialog/dialog-type.enum';
-import { PhDialogData } from '../../core/dtos/shared/ph-dialog-data';
+import { PhDialogData } from '../../core/dto/shared/ph-dialog-data';
+import { PhDialogTypeEnum } from 'ngx-ph-jp-ui-components';
 
 @Injectable({
   providedIn: 'root',
@@ -15,14 +15,14 @@ export class PhDialogService {
   async confirmDialog(
     title: string,
     message: string,
-    type: DialogTypeEnum,
+    type: PhDialogTypeEnum,
   ): Promise<boolean>;
   async confirmDialog(data: PhDialogData): Promise<boolean>;
 
   async confirmDialog(
     dataOrTitle: string | PhDialogData,
     message?: string,
-    type?: DialogTypeEnum,
+    type?: PhDialogTypeEnum,
   ): Promise<boolean> {
     let dialogData: PhDialogData;
 
@@ -51,7 +51,7 @@ export class PhDialogService {
   async alertDialog(
     title: string,
     message: string,
-    type: DialogTypeEnum,
+    type: PhDialogTypeEnum,
   ): Promise<void> {
     let dialogData: PhDialogData = {
       title,

@@ -2,12 +2,12 @@ import { HttpClient, HttpContext, HttpHeaders } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { AppSettingsService } from './app-settings.service';
 import { map, Observable } from 'rxjs';
-import { LoginDto } from '../../core/dtos/auth/login.dto';
-import { UserDto } from '../../core/dtos/user/user.dto';
-import { ApiResponseDto } from '../../core/dtos/shared/api-response.dto';
-import { ChangePasswordDto } from '../../core/dtos/auth/change-password.dto';
+import { LoginDto } from '../../core/dto/auth/login.dto';
+import { UserDto } from '../../core/dto/user/user.dto';
+import { ApiResponseDto } from '../../core/dto/shared/api-response.dto';
+import { ChangePasswordDto } from '../../core/dto/auth/change-password.dto';
 import { SHOW_TOASTR } from '../../core/interceptors/server-error.interceptor';
-import { RegisterDto } from '../../core/dtos/auth/register.dto';
+import { RegisterDto } from '../../core/dto/auth/register.dto';
 
 @Injectable({
   providedIn: 'root',
@@ -23,8 +23,6 @@ export class AuthService {
 
   private _isUserLoggedIn = signal<boolean>(false);
   readonly isAuthenticated = computed(() => this._isUserLoggedIn());
-
-  constructor() {}
 
   login(login: LoginDto): Observable<ApiResponseDto> {
     return this.http

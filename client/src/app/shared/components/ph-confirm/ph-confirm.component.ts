@@ -6,16 +6,14 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { DialogTypeEnum } from '../../../core/enums/dialog/dialog-type.enum';
-import { NgClass } from '@angular/common';
-import { PhDialogData } from '../../../core/dtos/shared/ph-dialog-data';
+import { PhDialogData } from '../../../core/dto/shared/ph-dialog-data';
+import { PhDialogTypeEnum } from 'ngx-ph-jp-ui-components';
 
 @Component({
   selector: 'ph-confirm',
   templateUrl: './ph-confirm.component.html',
   styleUrls: ['./ph-confirm.component.css'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NgClass],
 })
 export class PhConfirmComponent implements OnInit {
   popupType?: string;
@@ -24,11 +22,11 @@ export class PhConfirmComponent implements OnInit {
     public dialogRef: MatDialogRef<PhConfirmComponent>,
     @Inject(MAT_DIALOG_DATA) public data: PhDialogData,
   ) {
-    if (data.type === DialogTypeEnum.Warning) {
+    if (data.type === PhDialogTypeEnum.Warning) {
       this.popupType = 'ph-warning';
-    } else if (data.type === DialogTypeEnum.Danger) {
+    } else if (data.type === PhDialogTypeEnum.Danger) {
       this.popupType = 'ph-danger';
-    } else if (data.type === DialogTypeEnum.Passive) {
+    } else if (data.type === PhDialogTypeEnum.Passive) {
       this.popupType = 'ph-passive';
     } else if (data.type === null) {
       this.popupType = 'popup-inner-container';
