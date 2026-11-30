@@ -48,10 +48,7 @@ The project is a monorepo with two parts:
 - **UI / UX**
   - Light and dark theme toggle
   - Responsive layout with header, side navigation and footer
-  - Reusable shared component library (buttons, data grid, dialogs/popups, select boxes,
-    text boxes, toolbar, loading spinner, etc.)
   - Runtime app configuration (service URL, app name, version, logo) loaded from a JSON file
-    so it can be changed without rebuilding
 
 ## Roadmap / Planned
 
@@ -59,11 +56,10 @@ Ideas that are planned but not built yet:
 
 - YouTube playlist simple converter
 - Personal & Group space section
-- Calendars with event planner
+- Calendar with custom event planner
 - Notifications / email reminders
 - Live chat system
 - Logs
-- Job search feature
 
 ## Prerequisites
 
@@ -71,7 +67,7 @@ Make sure you have the following installed before you start:
 
 - [.NET 11 SDK](https://dotnet.microsoft.com/download)
 - [Node.js 22+](https://nodejs.org/) (includes npm)
-- SQL Server (LocalDB, Express, or a full instance)
+- SQL Server (LocalDB, Express)
 - EF Core CLI tools (for running migrations):
   ```bash
   dotnet tool install --global dotnet-ef
@@ -92,7 +88,7 @@ cd productivity-harbor
 
 ### 2. Backend setup
 
-The API reads its configuration from a local `appsettings.json` (Check appsettings.Development.json for guide). 
+The API reads its configuration from a local `appsettings.json` (Check appsettings.Development.json for guidance). 
 You need a database connection string. The JWT key and seed
 passwords have built-in fallbacks for development, but it is recommended to set your own.
 
@@ -107,7 +103,6 @@ passwords have built-in fallbacks for development, but it is recommended to set 
   dotnet user-secrets set "Admin:Password" "Your@StrongPassword1"
   ```
   > Notes:
-  >
   > - Adjust the connection string for your SQL Server setup (LocalDB, Express, credentials, etc.).
   > - The JWT secret should be a long, random string
   > - If you skip the password secrets, the seeded accounts fall back to the default password `P@ssw0rd`.
